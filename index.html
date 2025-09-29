@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Form Data Mahasiswa</title>
+  <style>
+    :root{
+      --bg: #0f172a;          /* slate-900 */
+      --card: #111827;        /* gray-900 */
+      --muted: #94a3b8;       /* slate-400 */
+      --text: #e5e7eb;        /* gray-200 */
+      --accent: #22d3ee;      /* cyan-400 */
+      --accent-2: #a78bfa;    /* violet-400 */
+      --radius: 14px;
+      --ring: 0 0 0 3px rgba(34,211,238,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(167,139,250,.15), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(34,211,238,.12), transparent 45%),
+        linear-gradient(180deg, #0b1020, #0a0f1c 40%, #0a0e18 100%);
+      -webkit-font-smoothing:antialiased;
+      line-height:1.5;
+      padding:clamp(16px,3vw,32px);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .card{
+      width:min(960px,100%);
+      background: var(--card); /* fallback */
+      background: color-mix(in oklab, var(--card) 92%, black);
+      border:1px solid rgba(148,163,184,.15);
+      border-radius:var(--radius);
+      box-shadow:0 10px 30px rgba(2,8,23,.6), inset 0 1px 0 rgba(255,255,255,.03);
+      padding:clamp(18px,3vw,28px);
+    }
+    header h1{
+      margin:0 0 .25rem 0;
+      font-size:clamp(20px,3.2vw,32px);
+      letter-spacing:.2px;
+    }
+    header p{
+      margin:0 0 1rem 0;
+      color:var(--muted);
+      font-size:clamp(13px,1.5vw,15px);
+    }
+    form{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:14px;
+    }
+    @media (min-width: 720px){
+      .grid-2{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:14px;
+      }
+    }
+    .field{
+      display:flex;flex-direction:column;gap:8px;
+      padding:12px;
+      border:1px solid rgba(148,163,184,.18);
+      border-radius:12px;
+      background:rgba(2,6,23,.35);
+      transition:border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .field:focus-within{
+      border-color:color-mix(in oklab, var(--accent) 65%, white 5%);
+      box-shadow:var(--ring);
+      background:rgba(2,6,23,.55);
+    }
+    label{font-weight:600;font-size:14px;letter-spacing:.2px}
+    .hint{font-size:12px;color:var(--muted);margin-top:-4px}
+    input[type="text"],
+    input[type="date"],
+    textarea,
+    select{
+      width:100%;
+      border:1px solid rgba(148,163,184,.2);
+      background:rgba(15,23,42,.6);
+      color:var(--text);
+      border-radius:10px;
+      padding:10px 12px;
+      font-size:15px;
+      outline:none;
+      transition:border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    input::placeholder, textarea::placeholder{color:#94a3b8aa}
+    input:focus, textarea:focus, select:focus{
+      border-color:var(--accent);
+      box-shadow:var(--ring);
+      background:rgba(15,23,42,.8);
+    }
+    textarea{min-height:96px;resize:vertical}
+    .inline{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+    .radio{
+      display:flex;align-items:center;gap:8px;
+      padding:8px 10px;
+      border:1px solid rgba(148,163,184,.2);
+      border-radius:999px;
+      background:rgba(15,23,42,.6);
+    }
+    .radio input{accent-color:var(--accent)}
+    .actions{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+    .btn{
+      appearance:none;border:0;cursor:pointer;
+      padding:12px 16px;border-radius:12px;font-weight:700;
+      letter-spacing:.2px;font-size:15px;
+      transition:transform .04s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg, var(--accent), var(--accent-2));
+      color:#0b1020;
+      box-shadow:0 6px 20px rgba(34,211,238,.25);
+    }
+    .btn-primary:active{transform:translateY(1px)}
+    .btn-outline{
+      background:transparent;color:var(--text);
+      border:1px solid rgba(148,163,184,.3);
+    }
+    .req{color:#fb7185;margin-left:4px} /* rose-400 */
+    .footer-note{margin-top:10px;color:var(--muted);font-size:12px}
+    @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <header>
+      <h1>Form Data Mahasiswa</h1>
+      <p>Isi data berikut dengan benar. Kolom bertanda <span class="req">*</span> wajib diisi.</p>
+    </header>
+
+    <form action="#" method="post">
+      <div class="grid-2">
+        <!-- NIM -->
+        <div class="field">
+          <label for="nim">NIM <span class="req">*</span></label>
+          <input
+            id="nim" name="nim" type="text" inputmode="numeric" autocomplete="off" required
+            placeholder="Contoh: 2305123456"
+            pattern="^\d{8,15}$"
+            title="Masukkan 8–15 digit angka tanpa spasi atau tanda lain." />
+          <div class="hint">Gunakan hanya angka, 8–15 digit.</div>
+        </div>
+
+        <!-- Nama Mahasiswa -->
+        <div class="field">
+          <label for="nama">Nama Mahasiswa <span class="req">*</span></label>
+          <input id="nama" name="nama" type="text" required
+                 placeholder="Nama lengkap sesuai KTP"
+                 autocomplete="name" />
+        </div>
+      </div>
+
+      <!-- Jenis Kelamin -->
+      <fieldset class="field" role="group" aria-labelledby="kelamin-label">
+        <legend id="kelamin-label">Jenis Kelamin <span class="req">*</span></legend>
+        <div class="inline" role="radiogroup" aria-label="Jenis kelamin">
+          <label class="radio"><input type="radio" name="kelamin" value="Laki-laki" required> Laki-laki</label>
+          <label class="radio"><input type="radio" name="kelamin" value="Perempuan"> Perempuan</label>
+          <label class="radio"><input type="radio" name="kelamin" value="Lainnya"> Lainnya</label>
+        </div>
+      </fieldset>
+
+      <div class="grid-2">
+        <!-- Tempat Lahir -->
+        <div class="field">
+          <label for="tempat">Tempat Lahir <span class="req">*</span></label>
+          <input id="tempat" name="tempat_lahir" type="text" placeholder="Kota/Kabupaten"
+                 required autocomplete="address-level2" />
+        </div>
+
+        <!-- Tanggal Lahir -->
+        <div class="field">
+          <label for="tgl">Tanggal Lahir <span class="req">*</span></label>
+          <input id="tgl" name="tanggal_lahir" type="date" required />
+        </div>
+      </div>
+
+      <!-- Jurusan -->
+      <div class="field">
+        <label for="jurusan">Jurusan <span class="req">*</span></label>
+        <input id="jurusan" name="jurusan" list="opsi-jurusan" required placeholder="Pilih atau ketik manual" />
+        <datalist id="opsi-jurusan">
+          <option value="Informatika"></option>
+          <option value="Sistem Informasi"></option>
+          <option value="Teknik Elektro"></option>
+          <option value="Teknik Industri"></option>
+          <option value="Teknik Sipil"></option>
+          <option value="Manajemen"></option>
+          <option value="Akuntansi"></option>
+          <option value="Ilmu Komunikasi"></option>
+        </datalist>
+        <div class="hint">Anda dapat memilih dari daftar atau mengetik jurusan lain.</div>
+      </div>
+
+      <!-- Alamat -->
+      <div class="field">
+        <label for="alamat">Alamat <span class="req">*</span></label>
+        <textarea id="alamat" name="alamat" required
+                  autocomplete="street-address"
+                  placeholder="Nama jalan, RT/RW, kelurahan, kecamatan, kota/kab., provinsi, kode pos"></textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">Simpan</button>
+        <button class="btn btn-outline" type="reset">Reset</button>
+      </div>
+
+      <p class="footer-note">
+        Contoh ini murni HTML + CSS (tanpa JavaScript). Tombol <strong>Simpan</strong> tidak mengirim data ke server.
+        Ubah atribut <code>action</code> pada &lt;form&gt; untuk mengarahkan ke backend Anda.
+      </p>
+    </form>
+  </main>
+</body>
+</html>
